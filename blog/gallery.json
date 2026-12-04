@@ -1,0 +1,35 @@
+{
+    "updated":  "2026-12-04T23:38:37",
+    "items":  [
+                  {
+                      "id":  "01-Выезд-на-маршрут",
+                      "title":  "Выезд на маршрут",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/01-Выезд-на-маршрут.jpg"
+                  },
+                  {
+                      "id":  "02-Горные-дороги",
+                      "title":  "Горные дороги",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/02-Горные-дороги.jpg"
+                  },
+                  {
+                      "id":  "03-Долина-Сукко",
+                      "title":  "Долина Сукко",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/03-Долина-Сукко.jpg"
+                  },
+                  {
+                      "id":  "04-Первый-заезд",
+                      "title":  "Первый заезд",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/04-Первый-заезд.jpg"
+                  },
+                  {
+                      "id":  "05-Сборы-на-маршрут",
+                      "title":  "Сборы на маршрут",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/05-Сборы-на-маршрут.jpg"
+                  },
+                  {
+                      "id":  "06-Экипировка",
+                      "title":  "Экипировка",
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/06-Экипировка.jpg"
+                  }
+              ]
+}
