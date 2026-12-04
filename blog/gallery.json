@@ -1,35 +1,35 @@
 {
-    "updated":  "2026-12-04T23:38:37",
+    "updated":  "2026-12-04T23:38:58",
     "items":  [
                   {
                       "id":  "01-Выезд-на-маршрут",
                       "title":  "Выезд на маршрут",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/01-Выезд-на-маршрут.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/01.jpg"
                   },
                   {
                       "id":  "02-Горные-дороги",
                       "title":  "Горные дороги",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/02-Горные-дороги.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/02.jpg"
                   },
                   {
                       "id":  "03-Долина-Сукко",
                       "title":  "Долина Сукко",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/03-Долина-Сукко.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/03.jpg"
                   },
                   {
                       "id":  "04-Первый-заезд",
                       "title":  "Первый заезд",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/04-Первый-заезд.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/04.jpg"
                   },
                   {
                       "id":  "05-Сборы-на-маршрут",
                       "title":  "Сборы на маршрут",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/05-Сборы-на-маршрут.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/05.jpg"
                   },
                   {
                       "id":  "06-Экипировка",
                       "title":  "Экипировка",
-                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/06-Экипировка.jpg"
+                      "image":  "https://raw.githubusercontent.com/avegkom-ai/kvadroplus/main/blog/gallery/06.jpg"
                   }
               ]
 }
