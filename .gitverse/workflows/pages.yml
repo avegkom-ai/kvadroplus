@@ -1,0 +1,83 @@
+name: Публикация блога на GitVerse Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'blog/**'
+      - '.gitverse/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: blog-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Сборка статики блога
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонируем репозиторий
+        uses: actions/checkout@v4
+
+      - name: Готовим _site и переписываем ссылки на GitVerse Pages
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import shutil
+
+          root = pathlib.Path(".")
+          blog = root / "blog"
+          site_dir = root / "_site"
+          if site_dir.exists():
+              shutil.rmtree(site_dir)
+          site_dir.mkdir(parents=True)
+
+          old_base = "https://avegkom-ai.github.io/kvadroplus/blog/"
+          new_base = "https://kvadroplus.gitverse.site/"
+
+          for src in sorted((blog / "p").glob("*.html")):
+              text = src.read_text(encoding="utf-8")
+              text = text.replace(old_base, new_base)
+              (site_dir / src.name).write_text(text, encoding="utf-8")
+
+          for folder in ("images", "og", "gallery"):
+              src_dir = blog / folder
+              if src_dir.is_dir():
+                  shutil.copytree(src_dir, site_dir / folder)
+
+          for name in ("posts.json", "gallery.json", "prices.json", "app-icon.png", "og-default.png"):
+              src_file = blog / name
+              if src_file.exists():
+                  shutil.copy2(src_file, site_dir / name)
+
+          if not (site_dir / "index.html").is_file():
+              raise SystemExit("index.html не найден: ожидается blog/p/index.html")
+
+          leftover = []
+          for path in site_dir.rglob("*.html"):
+              if old_base in path.read_text(encoding="utf-8"):
+                  leftover.append(str(path.relative_to(site_dir)))
+          if leftover:
+              raise SystemExit("Остались старые ссылки: " + ", ".join(leftover))
+
+          print("Файлов в _site:", sum(1 for p in site_dir.rglob("*") if p.is_file()))
+          PY
+
+      - name: Загружаем артефакт Pages
+        uses: gitverse/upload-pages-artifact@v1.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Публикация сайта
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Разворачиваем GitVerse Pages
+        uses: gitverse/deploy-pages@v1.0.0
