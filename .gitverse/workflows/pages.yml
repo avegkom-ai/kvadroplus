@@ -39,6 +39,7 @@ jobs:
 
           for src in sorted((blog / "p").glob("*.html")):
               text = src.read_text(encoding="utf-8")
+              text = text.replace(old_base + "p/", new_base)
               text = text.replace(old_base, new_base)
               (site_dir / src.name).write_text(text, encoding="utf-8")
 
