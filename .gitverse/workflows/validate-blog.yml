@@ -1,0 +1,104 @@
+name: Проверка блога
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'blog/**'
+      - '.gitverse/workflows/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'blog/**'
+      - '.gitverse/workflows/**'
+  workflow_dispatch:
+
+jobs:
+  validate-blog:
+    name: Проверка данных и страниц блога
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонируем репозиторий
+        uses: actions/checkout@v4
+
+      - name: Проверяем posts.json, gallery.json, prices.json и страницы постов
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          blog = root / "blog"
+          errors = []
+
+          def fail(msg):
+              errors.append(msg)
+
+          def load_json(path):
+              try:
+                  return json.loads(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  fail(f"{path}: не удалось прочитать JSON ({exc})")
+                  return None
+
+          posts_data = load_json(blog / "posts.json")
+          gallery = load_json(blog / "gallery.json")
+          prices = load_json(blog / "prices.json")
+
+          pages_dir = blog / "p"
+          index_path = pages_dir / "index.html"
+          index_html = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
+          if not index_html:
+              fail("blog/p/index.html не найден или пуст")
+
+          if posts_data is not None:
+              posts = posts_data.get("posts") or []
+              ids = [p.get("id") for p in posts]
+              if len(ids) != len(set(ids)):
+                  fail("В posts.json есть повторяющиеся id")
+              for post in posts:
+                  pid = post.get("id") or ""
+                  if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[0-9a-f]{8}", pid):
+                      fail(f"Некорректный id поста: {pid!r}")
+                      continue
+                  if pid[:10] != post.get("date"):
+                      fail(f"{pid}: дата не совпадает с id")
+                  if not post.get("title") or not post.get("body"):
+                      fail(f"{pid}: пустой заголовок или текст")
+                  page = pages_dir / f"{pid}.html"
+                  if not page.exists():
+                      fail(f"{pid}: нет страницы blog/p/{pid}.html")
+                  if index_html and pid not in index_html:
+                      fail(f"{pid}: нет ссылки в blog/p/index.html")
+                  image = post.get("image") or ""
+                  if image:
+                      img_name = image.rsplit("/", 1)[-1]
+                      if not (blog / "images" / img_name).exists():
+                          fail(f"{pid}: нет обложки blog/images/{img_name}")
+              print(f"posts.json: {len(posts)} постов")
+
+          if gallery is not None:
+              items = gallery.get("items") or []
+              for item in items:
+                  if not item.get("id") or not item.get("title") or not item.get("image"):
+                      fail(f"gallery.json: неполная запись {item!r}")
+              print(f"gallery.json: {len(items)} элементов")
+
+          if prices is not None:
+              items = prices.get("items") or []
+              for item in items:
+                  if not item.get("title") or not item.get("price"):
+                      fail(f"prices.json: неполная запись {item!r}")
+              print(f"prices.json: {len(items)} позиций")
+
+          if errors:
+              print("\nОшибки:")
+              for e in errors:
+                  print(" -", e)
+              sys.exit(1)
+          print("Проверка пройдена")
+          PY
