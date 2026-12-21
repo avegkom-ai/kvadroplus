@@ -1,35 +1,65 @@
 {
-    "updated":  "2026-12-04T23:38:58",
+    "updated":  "2026-12-21T21:47:29",
     "items":  [
                   {
-                      "id":  "01-Выезд-на-маршрут",
-                      "title":  "Выезд на маршрут",
+                      "id":  "01-Вечерний-маршрут",
+                      "title":  "Вечерний маршрут",
                       "image":  "https://kvadroplus.gitverse.site/gallery/01.jpg"
                   },
                   {
-                      "id":  "02-Горные-дороги",
-                      "title":  "Горные дороги",
+                      "id":  "02-Два-квадроцикла",
+                      "title":  "Два квадроцикла",
                       "image":  "https://kvadroplus.gitverse.site/gallery/02.jpg"
                   },
                   {
-                      "id":  "03-Долина-Сукко",
-                      "title":  "Долина Сукко",
+                      "id":  "03-Дорога-на-маршрут",
+                      "title":  "Дорога на маршрут",
                       "image":  "https://kvadroplus.gitverse.site/gallery/03.jpg"
                   },
                   {
-                      "id":  "04-Первый-заезд",
-                      "title":  "Первый заезд",
+                      "id":  "04-Закат-над-Анапой",
+                      "title":  "Закат над Анапой",
                       "image":  "https://kvadroplus.gitverse.site/gallery/04.jpg"
                   },
                   {
-                      "id":  "05-Сборы-на-маршрут",
-                      "title":  "Сборы на маршрут",
+                      "id":  "05-Закат-над-морем",
+                      "title":  "Закат над морем",
                       "image":  "https://kvadroplus.gitverse.site/gallery/05.jpg"
                   },
                   {
-                      "id":  "06-Экипировка",
-                      "title":  "Экипировка",
+                      "id":  "06-Квадроциклы-в-горах",
+                      "title":  "Квадроциклы в горах",
                       "image":  "https://kvadroplus.gitverse.site/gallery/06.jpg"
+                  },
+                  {
+                      "id":  "07-Квадроциклы-на-закате",
+                      "title":  "Квадроциклы на закате",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/07.jpg"
+                  },
+                  {
+                      "id":  "08-Квадроциклы-у-моря",
+                      "title":  "Квадроциклы у моря",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/08.jpg"
+                  },
+                  {
+                      "id":  "09-На-высоте",
+                      "title":  "На высоте",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/09.jpg"
+                  },
+                  {
+                      "id":  "10-Осенняя-тропа",
+                      "title":  "Осенняя тропа",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/10.jpg"
+                  },
+                  {
+                      "id":  "11-Скалы-и-море",
+                      "title":  "Скалы и море",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/11.jpg"
+                  },
+                  {
+                      "id":  "12-Тропа-над-морем",
+                      "title":  "Тропа над морем",
+                      "image":  "https://kvadroplus.gitverse.site/gallery/12.jpg"
                   }
               ]
 }
