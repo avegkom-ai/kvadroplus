@@ -11,7 +11,7 @@
 ## Публикация на GitVerse Pages
 
 - Веб-приложение лежит в репозитории `kvadroplus` в папке `app/` и публикуется workflow `.gitverse/workflows/pages.yml` в каталог `_site/app/`.
-- Адрес: https://kvadroplus.gitverse.site/app/
+- Адрес: https://kvadroplus.gitverse.site/app/index.html (короткая ссылка-редирект: https://kvadroplus.gitverse.site/app.html). Адрес `/app/` без `index.html` GitVerse Pages не открывает.
 - Данные приложение берёт с того же домена: `/prices.json`, `/gallery.json`, `/posts.json` (они публикуются из `blog/`), а картинки — из `/gallery/` и `/images/`.
 - После изменений в `app/**` закоммитьте и отправьте их в `main` (или запустите workflow вручную в GitVerse). При обновлении статики поднимите версию `CACHE` в `sw.js`, чтобы у пользователей обновился кэш.
 

@@ -65,6 +65,16 @@ jobs:
               site_dir / "app",
               ignore=shutil.ignore_patterns("README.md", ".office-verify", "Thumbs.db", ".DS_Store"),
           )
+          # Короткая ссылка /app.html: GitVerse Pages не открывает index.html в подпапке по адресу /app/
+          (site_dir / "app.html").write_text(
+              '<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
+              '<meta http-equiv="refresh" content="0; url=app/index.html">\n'
+              '<title>КвадроПлюс</title>\n</head>\n<body>\n'
+              '<p><a href="app/index.html">Открыть веб-приложение КвадроПлюс</a></p>\n'
+              '<script>location.replace("app/index.html" + location.search + location.hash);</script>\n'
+              '</body>\n</html>\n',
+              encoding="utf-8",
+          )
 
           if not (site_dir / "index.html").is_file():
               raise SystemExit("index.html не найден: ожидается blog/p/index.html")

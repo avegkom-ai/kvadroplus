@@ -5,7 +5,8 @@
 ## Публикация сайта (GitVerse Pages)
 
 - Адрес блога: https://kvadroplus.gitverse.site/
-- Адрес веб-приложения: https://kvadroplus.gitverse.site/app/
+- Адрес веб-приложения: https://kvadroplus.gitverse.site/app/index.html (короткая ссылка: https://kvadroplus.gitverse.site/app.html)
+- GitVerse Pages не открывает `index.html` в подпапке по адресу `/app/`, поэтому вести на приложение нужно по `/app/index.html` или через редирект `/app.html` (его создаёт workflow).
 - Источник публикации: workflow `.gitverse/workflows/pages.yml` (источник «Воркфлоу» в настройках репозитория → Страницы).
 - При каждом изменении в `blog/**`, `app/**` и push в `main` workflow собирает каталог `_site` из `blog/p/*.html`, `blog/images`, `blog/og`, `blog/gallery`, JSON-данных и папки `app/` (публикуется в `_site/app/`), переписывает ссылки на `https://kvadroplus.gitverse.site/...` и разворачивает его через `actions/upload-pages-artifact@v1` и `actions/deploy-pages@v1`.
 - Проверка целостности данных, страниц и файлов веб-приложения — workflow `.gitverse/workflows/validate-blog.yml`.
