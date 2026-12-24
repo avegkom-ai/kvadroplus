@@ -1,6 +1,6 @@
 /* Сервис-воркер КвадроПлюс: офлайн-оболочка приложения (работает по http/https).
    При обновлении статики поднимайте версию CACHE — старый кэш будет удалён. */
-var CACHE = 'kvadroplus-shell-v2';
+var CACHE = 'kvadroplus-shell-v3';
 var SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ var SHELL = [
   './assets/styles.css',
   './assets/app.js',
   './assets/data.js',
+  './assets/vk-bridge.min.js',
   './assets/favicon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',

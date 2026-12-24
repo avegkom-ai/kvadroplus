@@ -63,7 +63,7 @@ jobs:
           shutil.copytree(
               app_src,
               site_dir / "app",
-              ignore=shutil.ignore_patterns("README.md", ".office-verify", "Thumbs.db", ".DS_Store"),
+              ignore=shutil.ignore_patterns("*.md", ".office-verify", "Thumbs.db", ".DS_Store"),
           )
           # Короткая ссылка /app.html: GitVerse Pages не открывает index.html в подпапке по адресу /app/
           (site_dir / "app.html").write_text(

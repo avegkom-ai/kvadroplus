@@ -12,6 +12,7 @@
   var APP_TAGLINE = 'Экскурсии на квадроциклах в Анапе';
   var HERO_SUBTITLE = 'С полной безопасностью — ваш идеальный отдых начинается здесь';
   var VERSION = '1.1';
+  var SHARE_LINK = 'https://kvadroplus.gitverse.site/app.html';
 
   var TICKER = [
     '🔥 Работаем круглогодично!',
@@ -66,7 +67,9 @@
     address: 'г. Анапа, ул. Поликарпова, 38',
     workSchedule: 'Ежедневно, без выходных',
     email: '89002476665@bk.ru',
-    max: 'https://max.ru/u/f9LHodD0cOJ1ExdX5teFjj_XERNw5JEzEal7cBUUDZgV_JBbZoltmQ4su84'
+    max: 'https://max.ru/u/f9LHodD0cOJ1ExdX5teFjj_XERNw5JEzEal7cBUUDZgV_JBbZoltmQ4su84',
+    vk: 'https://vk.com/kvadroplus',
+    vkMessages: 'https://vk.me/kvadroplus'
   };
 
   var SCREENS = {
@@ -266,6 +269,7 @@
   var toastTimer = null;
   var modalOpen = false;
   var lastFocusedBeforeModal = null;
+  var themeChosenByUser = false;
 
   function $(id) { return document.getElementById(id); }
 
@@ -278,7 +282,7 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3800);
   }
 
-  function applyTheme() {
+  function applyTheme(persist) {
     var dark = state.theme === 'dark';
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     var emoji = $('themeEmoji'); if (emoji) emoji.textContent = dark ? '🌙' : '☀️';
@@ -286,7 +290,9 @@
     var toggle = $('themeToggle'); if (toggle) toggle.setAttribute('aria-checked', dark ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0E0F12' : '#F6F6F8');
-    try { localStorage.setItem('kvadro_theme', state.theme); } catch (e) { /* хранилище недоступно */ }
+    if (persist) {
+      try { localStorage.setItem('kvadro_theme', state.theme); } catch (e) { /* хранилище недоступно */ }
+    }
   }
 
   function isDesktop() {
@@ -521,7 +527,8 @@
 
   function contactCardHtml(opts) {
     var chev = opts.href ? '<span class="contact-chev" aria-hidden="true">›</span>' : '';
-    var inner = '<span class="contact-icon" aria-hidden="true">' + opts.icon + '</span>' +
+    var iconHtml = opts.iconHtml ? opts.iconHtml : esc(opts.icon || '');
+    var inner = '<span class="contact-icon" aria-hidden="true">' + iconHtml + '</span>' +
       '<span class="contact-body"><span class="contact-label">' + esc(opts.label) + '</span><span class="contact-value">' + esc(opts.value) + '</span></span>' + chev;
     if (opts.href) {
       var target = opts.external ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -540,6 +547,7 @@
         contactCardHtml({ icon: '🟢', label: 'WhatsApp', value: CONTACTS.whatsapp, href: 'https://wa.me/' + digits(CONTACTS.whatsapp), external: true }) +
         contactCardHtml({ icon: '✈️', label: 'Telegram', value: CONTACTS.telegram, href: 'https://t.me/' + tgUser, external: true }) +
         contactCardHtml({ icon: '💬', label: 'Max', value: 'Написать в Max', href: CONTACTS.max, external: true }) +
+        contactCardHtml({ iconHtml: '<span class="vk-badge">VK</span>', label: 'ВКонтакте', value: 'Сообщество kvadroplus', href: CONTACTS.vk, external: true }) +
         contactCardHtml({ icon: '✉️', label: 'Email', value: CONTACTS.email, href: 'mailto:' + CONTACTS.email }) +
       '</div>' +
       '<h2 class="section-title">Где мы находимся</h2>' +
@@ -547,6 +555,7 @@
         contactCardHtml({ icon: '📍', label: 'Адрес', value: CONTACTS.address, href: mapUrl, external: true }) +
         contactCardHtml({ icon: '🕐', label: 'Режим работы', value: CONTACTS.workSchedule }) +
       '</div>' +
+      '<button type="button" class="btn btn--outlined btn--full" data-action="share-vk">Поделиться в ВКонтакте</button>' +
       '<p class="version">Версия ' + VERSION + '</p>' +
     '</div>';
   }
@@ -713,6 +722,7 @@
         '<h2 class="modal-title" id="channelTitle">Отправить заявку</h2>' +
         '<p class="modal-text">Выберите, куда отправить готовое сообщение — менеджер получит все данные.</p>' +
         '<div class="channel-list">' +
+          '<button type="button" class="channel-row" data-action="channel-vk"><span class="channel-icon" aria-hidden="true"><span class="vk-badge">VK</span></span><span class="channel-body"><span class="channel-title">ВКонтакте</span><span class="channel-sub">Текст скопируется, откроется чат сообщества</span></span><span class="channel-chev" aria-hidden="true">›</span></button>' +
           '<button type="button" class="channel-row" data-action="channel-whatsapp"><span class="channel-icon" aria-hidden="true">🟢</span><span class="channel-body"><span class="channel-title">WhatsApp</span><span class="channel-sub">Откроется чат с менеджером</span></span><span class="channel-chev" aria-hidden="true">›</span></button>' +
           '<button type="button" class="channel-row" data-action="channel-max"><span class="channel-icon" aria-hidden="true">💬</span><span class="channel-body"><span class="channel-title">Max</span><span class="channel-sub">Текст скопируется в буфер</span></span><span class="channel-chev" aria-hidden="true">›</span></button>' +
           '<button type="button" class="channel-row" data-action="channel-telegram"><span class="channel-icon" aria-hidden="true">✈️</span><span class="channel-body"><span class="channel-title">Telegram</span><span class="channel-sub">Текст скопируется, откроется чат</span></span><span class="channel-chev" aria-hidden="true">›</span></button>' +
@@ -999,7 +1009,11 @@
     var p = state.pending;
     if (!p) return;
     var msg = p.message;
-    if (kind === 'whatsapp') {
+    if (kind === 'vk') {
+      copyMessage(msg, 'Текст заявки скопирован — вставьте его в чате сообщества ВКонтакте');
+      openExternal(CONTACTS.vkMessages);
+      completePending();
+    } else if (kind === 'whatsapp') {
       openExternal('https://wa.me/' + digits(CONTACTS.whatsapp) + '?text=' + encodeURIComponent(msg));
       completePending();
     } else if (kind === 'max') {
@@ -1143,7 +1157,8 @@
         break;
       case 'toggle-theme':
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        applyTheme();
+        themeChosenByUser = true;
+        applyTheme(true);
         break;
       case 'dialog-dismiss':
         if (state.picker) {
@@ -1164,10 +1179,12 @@
         }
         break;
       }
+      case 'channel-vk': handleChannel('vk'); break;
       case 'channel-whatsapp': handleChannel('whatsapp'); break;
       case 'channel-max': handleChannel('max'); break;
       case 'channel-telegram': handleChannel('telegram'); break;
       case 'channel-email': handleChannel('email'); break;
+      case 'share-vk': shareVk(); break;
       case 'booking-pick-package':
         b.pkgId = parseInt(target.getAttribute('data-id'), 10);
         b.error = null;
@@ -1286,12 +1303,65 @@
     if (el.parentNode) el.parentNode.removeChild(el);
   }
 
+  function isVkMiniApp() {
+    return /[?&]vk_app_id=/.test(location.search);
+  }
+
+  function vkSchemeIsDark(scheme) {
+    var s = String(scheme || '').toLowerCase();
+    return s.indexOf('dark') !== -1 || s === 'space_gray';
+  }
+
+  function applyVkScheme(scheme) {
+    if (!scheme || themeChosenByUser) return;
+    var next = vkSchemeIsDark(scheme) ? 'dark' : 'light';
+    if (state.theme !== next) {
+      state.theme = next;
+      applyTheme(false);
+    }
+  }
+
+  function initVk() {
+    var bridge = window.vkBridge;
+    if (!bridge || typeof bridge.send !== 'function' || !isVkMiniApp()) return;
+    document.documentElement.classList.add('vk-mini-app');
+    try {
+      if (typeof bridge.subscribe === 'function') {
+        bridge.subscribe(function (event) {
+          if (event && event.detail && event.detail.type === 'VKWebAppUpdateConfig' && event.detail.data) {
+            applyVkScheme(event.detail.data.scheme);
+          }
+        });
+      }
+    } catch (e) { /* VK Bridge недоступен */ }
+    try {
+      Promise.resolve(bridge.send('VKWebAppInit')).catch(function () {});
+      Promise.resolve(bridge.send('VKWebAppGetConfig')).then(function (config) {
+        if (config && config.scheme) applyVkScheme(config.scheme);
+      }).catch(function () {});
+    } catch (e) { /* приложение открыто вне ВКонтакте */ }
+  }
+
+  function shareVk() {
+    var bridge = window.vkBridge;
+    if (bridge && typeof bridge.send === 'function' && isVkMiniApp()) {
+      try {
+        Promise.resolve(bridge.send('VKWebAppShare', { link: SHARE_LINK })).catch(function () {
+          openExternal('https://vk.com/share.php?url=' + encodeURIComponent(SHARE_LINK));
+        });
+        return;
+      } catch (e) { /* переходим к обычной ссылке */ }
+    }
+    openExternal('https://vk.com/share.php?url=' + encodeURIComponent(SHARE_LINK));
+  }
+
   function init() {
     var stored = null;
     try { stored = localStorage.getItem('kvadro_theme'); } catch (e) { stored = null; }
-    state.theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+    themeChosenByUser = stored === 'light' || stored === 'dark';
+    state.theme = themeChosenByUser ? stored : 'dark';
     state.screen = parseHash();
-    applyTheme();
+    applyTheme(false);
 
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
@@ -1308,6 +1378,7 @@
 
     showScreen(state.screen, { focus: false, scroll: false });
     appStarted = true;
+    initVk();
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', function () {
