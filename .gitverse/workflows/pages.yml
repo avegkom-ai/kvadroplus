@@ -48,7 +48,7 @@ jobs:
               if src_dir.is_dir():
                   shutil.copytree(src_dir, site_dir / folder)
 
-          for name in ("posts.json", "gallery.json", "prices.json", "app-icon.png", "og-default.png"):
+          for name in ("posts.json", "gallery.json", "prices.json", "app-icon.png", "og-default.png", "rss.xml"):
               src_file = blog / name
               if src_file.exists():
                   shutil.copy2(src_file, site_dir / name)
