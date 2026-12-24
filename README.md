@@ -1,14 +1,22 @@
 # kvadroplus
 
-Исходники блога и данные приложения КвадроПлюс: статьи о квадроциклах в Анапе, галерея и цены.
+Исходники блога, данные и веб-приложение КвадроПлюс: статьи о квадроциклах в Анапе, галерея, цены и запись на экскурсии.
 
 ## Публикация сайта (GitVerse Pages)
 
-- Адрес: https://kvadroplus.gitverse.site/
+- Адрес блога: https://kvadroplus.gitverse.site/
+- Адрес веб-приложения: https://kvadroplus.gitverse.site/app/
 - Источник публикации: workflow `.gitverse/workflows/pages.yml` (источник «Воркфлоу» в настройках репозитория → Страницы).
-- При каждом изменении в `blog/**` и push в `main` workflow собирает каталог `_site` из `blog/p/*.html`, `blog/images`, `blog/og`, `blog/gallery` и JSON-данных, переписывает ссылки на `https://kvadroplus.gitverse.site/...` и разворачивает его через `actions/upload-pages-artifact@v1` и `actions/deploy-pages@v1`.
-- Проверка целостности данных и страниц — workflow `.gitverse/workflows/validate-blog.yml`.
+- При каждом изменении в `blog/**`, `app/**` и push в `main` workflow собирает каталог `_site` из `blog/p/*.html`, `blog/images`, `blog/og`, `blog/gallery`, JSON-данных и папки `app/` (публикуется в `_site/app/`), переписывает ссылки на `https://kvadroplus.gitverse.site/...` и разворачивает его через `actions/upload-pages-artifact@v1` и `actions/deploy-pages@v1`.
+- Проверка целостности данных, страниц и файлов веб-приложения — workflow `.gitverse/workflows/validate-blog.yml`.
+
+## Веб-приложение (`app/`)
+
+- `app/index.html` — вход, `app/assets/app.js` — экраны и логика, `app/assets/styles.css` — темы и вёрстка, `app/assets/data.js` — встроенные данные (офлайн-копия), `app/sw.js` и `app/manifest.webmanifest` — PWA.
+- На GitVerse Pages приложение берёт данные с того же домена (`/prices.json`, `/gallery.json`, `/posts.json`), а при недоступности — с GitHub-зеркала, jsDelivr или из встроенной копии.
+- Локально `app/index.html` открывается двойным щелчком и работает офлайн на встроенных данных (снимок от 24.12.2026); кнопка «Обновить с сайта» подтягивает свежие данные.
+- После обновления статики в `app/` поднимайте версию `CACHE` в `app/sw.js`, чтобы обновился кэш у пользователей.
 
 ## GitHub
 
-GitHub-репозиторий используется как зеркало кода. GitHub Pages отключён, основная площадка — GitVerse Pages.
+GitHub-репозиторий используется как зеркало кода и источник данных (raw.githubusercontent.com). GitHub Pages отключён, основная площадка — GitVerse Pages.

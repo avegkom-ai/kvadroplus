@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0F12">
+  <meta name="description" content="КвадроПлюс — экскурсии на квадроциклах в Анапе: маршруты, цены, галерея, новости, подарочные сертификаты и запись онлайн.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="КвадроПлюс">
+  <title>КвадроПлюс — квадроциклы в Анапе</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#screen" data-action="skip">Перейти к содержимому</a>
+  <div class="app" id="app">
+    <button type="button" class="scrim" id="scrim" data-action="close-drawer" aria-label="Закрыть меню" tabindex="-1" hidden></button>
+    <aside class="drawer" id="drawer" aria-label="Навигация">
+      <div class="drawer-head">
+        <div class="drawer-brand">КвадроПлюс</div>
+        <div class="drawer-tagline">Экскурсии на квадроциклах в Анапе</div>
+      </div>
+      <button type="button" class="theme-row" id="themeToggle" role="switch" aria-checked="true" data-action="toggle-theme">
+        <span class="theme-emoji" id="themeEmoji" aria-hidden="true">🌙</span>
+        <span class="theme-label" id="themeLabel">Тёмная тема</span>
+        <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Разделы приложения"></nav>
+    </aside>
+    <div class="main" id="main">
+      <header class="appbar" id="appbar">
+        <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false" data-action="open-drawer">☰</button>
+        <h1 class="appbar-title" id="pageTitle">КвадроПлюс</h1>
+      </header>
+      <main class="screen" id="screen" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div style="padding:24px;text-align:center">Для работы веб-приложения КвадроПлюс включите JavaScript в браузере.</div>
+  </noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

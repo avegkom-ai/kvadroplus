@@ -1,4 +1,4 @@
-name: Публикация блога на GitVerse Pages
+name: Публикация блога и веб-приложения на GitVerse Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'blog/**'
+      - 'app/**'
       - '.gitverse/workflows/pages.yml'
   workflow_dispatch:
 
@@ -21,7 +22,7 @@ jobs:
       - name: Клонируем репозиторий
         uses: actions/checkout@v4
 
-      - name: Готовим _site и переписываем ссылки на GitVerse Pages
+      - name: Готовим _site, копируем веб-приложение и переписываем ссылки на GitVerse Pages
         run: |
           python3 - <<'PY'
           import pathlib
@@ -52,6 +53,18 @@ jobs:
               src_file = blog / name
               if src_file.exists():
                   shutil.copy2(src_file, site_dir / name)
+
+          app_src = root / "app"
+          if not (app_src / "index.html").is_file():
+              raise SystemExit("app/index.html не найден: веб-приложение не собрано")
+          for rel in ("assets/styles.css", "assets/app.js", "assets/data.js", "manifest.webmanifest", "sw.js"):
+              if not (app_src / rel).is_file():
+                  raise SystemExit(f"В app отсутствует {rel}")
+          shutil.copytree(
+              app_src,
+              site_dir / "app",
+              ignore=shutil.ignore_patterns("README.md", ".office-verify", "Thumbs.db", ".DS_Store"),
+          )
 
           if not (site_dir / "index.html").is_file():
               raise SystemExit("index.html не найден: ожидается blog/p/index.html")
