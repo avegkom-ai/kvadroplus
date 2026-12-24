@@ -68,8 +68,8 @@
     workSchedule: 'Ежедневно, без выходных',
     email: '89002476665@bk.ru',
     max: 'https://max.ru/u/f9LHodD0cOJ1ExdX5teFjj_XERNw5JEzEal7cBUUDZgV_JBbZoltmQ4su84',
-    vk: 'https://vk.com/kvadroplus',
-    vkMessages: 'https://vk.me/kvadroplus'
+    vk: 'https://vk.com/kvadroplusclub',
+    vkMessages: 'https://vk.me/kvadroplusclub'
   };
 
   var SCREENS = {
