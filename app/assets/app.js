@@ -173,6 +173,24 @@
     return { id: Number(p.id), title: String(p.title || ''), duration: String(p.duration || ''), priceLabel: String(p.priceLabel || ''), description: String(p.description || ''), includes: Array.isArray(p.includes) ? p.includes.map(String) : [] };
   });
 
+  // Услуги для онлайн-записи — как в разделе «Услуги» ВКонтакте (кнопка «Записаться»):
+  // только индивидуальные услуги, без групповых событий.
+  var SERVICE_CATS = [
+    { id: 'tourism', title: 'Туризм и отдых' },
+    { id: 'business', title: 'Деловые услуги' }
+  ];
+  var SERVICES = [
+    { id: 1, cat: 'tourism', title: 'Экскурсия на квадроциклах — 1 час', duration: '60 мин', priceLabel: '4 500 ₽', description: 'Короткий маршрут для первого знакомства с квадроциклом.' },
+    { id: 2, cat: 'tourism', title: 'Экскурсия на квадроциклах — 2 часа', duration: '2 ч', priceLabel: '7 000 ₽', description: 'Оптимальный формат: горы, побережье и фототочки.' },
+    { id: 3, cat: 'tourism', title: 'Экскурсия на квадроциклах — 2 ч 30 мин', duration: '2 ч 30 мин', priceLabel: '8 000 ₽', description: 'Расширенный маршрут с дегустацией кубанской продукции (сыр, мёд).' },
+    { id: 4, cat: 'tourism', title: 'Экскурсия на квадроциклах — 3 часа', duration: '3 ч', priceLabel: '9 500 ₽', description: 'Максимальный маршрут по главным локациям Анапы.' },
+    { id: 5, cat: 'tourism', title: 'Экскурсия на квадроциклах — 3 часа с купанием в бассейне', duration: '3 ч', priceLabel: '9 000 ₽', description: 'Маршрут с купанием в бассейне (в сезон).' },
+    { id: 6, cat: 'tourism', title: 'Экскурсия к Кипарисовому озеру (Сукко)', duration: '4 ч', priceLabel: '18 000 ₽', description: 'Продолжительный маршрут к озеру Сукко (Кипарисово озеро).' },
+    { id: 7, cat: 'business', title: 'Сертификат 1 час', duration: '60 мин', priceLabel: '4 500 ₽', description: 'Подарочный сертификат на часовую экскурсию.' },
+    { id: 8, cat: 'business', title: 'Сертификат 2 часа', duration: '2 ч', priceLabel: '7 000 ₽', description: 'Подарочный сертификат на двухчасовую экскурсию.' },
+    { id: 9, cat: 'business', title: 'Сертификат 4–5 часов', duration: '4 ч', priceLabel: '18 000 ₽', description: 'Подарочный сертификат на поездку к Кипарисовому озеру.' }
+  ];
+
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -260,7 +278,7 @@
     prices: { items: FALLBACK_PRICES, live: false, loading: false, loaded: false, failed: false, loadedAt: 0 },
     gallery: { items: FALLBACK_GALLERY, live: false, loading: false, loaded: false, failed: false, loadedAt: 0 },
     news: { posts: FALLBACK_POSTS.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }), live: false, loading: false, loaded: false, failed: false, loadedAt: 0 },
-    booking: { step: 0, name: '', phone: '', dateIso: '', dateDisplay: '', people: 2, quads: 1, pkgId: null, slot: null, comment: '', error: null, submitted: false },
+    booking: { step: 0, name: '', phone: '', dateIso: '', dateDisplay: '', people: 2, quads: 1, pkgId: null, svcCat: 'tourism', slot: null, comment: '', error: null, submitted: false },
     certSent: false,
     pending: null,
     picker: null
@@ -565,7 +583,7 @@
   }
   function currentPkg() {
     var id = state.booking.pkgId;
-    for (var i = 0; i < PRICE_OPTIONS.length; i++) if (PRICE_OPTIONS[i].id === id) return PRICE_OPTIONS[i];
+    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
     return null;
   }
 
@@ -585,7 +603,7 @@
       '📞 Телефон клиента: ' + formatPhoneForMessage(b.phone),
       '📅 Дата: ' + b.dateIso,
       '⏰ Время: ' + b.slot,
-      '🛵 Пакет: ' + pkg.duration + ' — ' + pkg.priceLabel,
+      '🛵 Услуга: ' + pkg.title + ' — ' + pkg.priceLabel + ' (' + pkg.duration + ')',
       '👥 Человек: ' + b.people,
       '🚗 Кол-во квадроциклов: ' + b.quads,
       '💰 Итоговая сумма: ' + formatMoney(total),
@@ -594,7 +612,7 @@
   }
 
   function stepperHtml(step) {
-    var titles = ['Пакет', 'Дата и время', 'Контакты'];
+    var titles = ['Услуга', 'Дата и время', 'Контакты'];
     return '<ol class="stepper" aria-label="Шаги записи">' + titles.map(function (title, i) {
       var done = i < step, active = i <= step;
       return '<li class="step' + (active ? ' active' : '') + (i === step ? ' current' : '') + '"' + (i === step ? ' aria-current="step"' : '') + '>' +
@@ -604,16 +622,21 @@
     }).join('') + '</ol>';
   }
 
-  function stepPackageHtml(pkg) {
-    return '<p class="small muted line">Выберите длительность поездки. Цена указана за один квадроцикл.</p>' +
-      PRICE_OPTIONS.map(function (p) {
-        var selected = pkg && p.id === pkg.id;
-        return '<button type="button" class="card package-card' + (selected ? ' selected' : '') + '" data-action="booking-pick-package" data-id="' + p.id + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
-          '<span class="pkg-top"><span class="pkg-title">' + esc(p.title) + '</span><span class="pkg-price">' + esc(p.priceLabel) + '</span></span>' +
-          '<span class="pkg-desc">' + esc(p.description) + '</span>' +
-          '<span class="pkg-includes">' + esc(p.includes.join(' • ')) + '</span>' +
-        '</button>';
-      }).join('');
+  function stepPackageHtml(svc) {
+    var cat = state.booking.svcCat || SERVICE_CATS[0].id;
+    var tabs = '<div class="service-tabs" role="tablist" aria-label="Категории услуг">' + SERVICE_CATS.map(function (c) {
+      var on = c.id === cat;
+      return '<button type="button" class="chip' + (on ? ' selected' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-action="booking-svc-cat" data-cat="' + c.id + '">' + esc(c.title) + '</button>';
+    }).join('') + '</div>';
+    var list = SERVICES.filter(function (s) { return s.cat === cat; }).map(function (s) {
+      var selected = svc && s.id === svc.id;
+      return '<button type="button" class="card package-card' + (selected ? ' selected' : '') + '" data-action="booking-pick-package" data-id="' + s.id + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+        '<span class="pkg-top"><span class="pkg-title">' + esc(s.title) + '</span><span class="pkg-price">' + esc(s.priceLabel) + '</span></span>' +
+        '<span class="pkg-desc">' + esc(s.description) + '</span>' +
+        '<span class="pkg-includes">Длительность: ' + esc(s.duration) + '</span>' +
+      '</button>';
+    }).join('');
+    return '<p class="small muted line">Выберите услугу. Цена указана за один квадроцикл.</p>' + tabs + list;
   }
 
   function counterHtml(title, hint, field, value, min, max) {
@@ -663,7 +686,7 @@
       '</div>' +
       '<div class="card card--primary summary-card">' +
         '<h3 class="summary-title">Ваша заявка</h3>' +
-        summaryLine('Пакет', pkg ? pkg.title : '—') +
+        summaryLine('Услуга', pkg ? pkg.title : '—') +
         summaryLine('Дата', b.dateDisplay || '—') +
         summaryLine('Время', b.slot || '—') +
         summaryLine('Человек', String(b.people)) +
@@ -1116,14 +1139,14 @@
     var pkg = currentPkg();
     var stepChanged = false;
     if (b.step === 0) {
-      if (!pkg) b.error = 'Выберите пакет экскурсии';
+      if (!pkg) b.error = 'Выберите услугу';
       else { b.error = null; b.step = 1; stepChanged = true; }
     } else if (b.step === 1) {
       if (!b.dateIso) b.error = 'Выберите дату экскурсии';
       else if (!b.slot) b.error = 'Выберите время начала';
       else { b.error = null; b.step = 2; stepChanged = true; }
     } else {
-      if (!pkg) { b.error = 'Выберите пакет экскурсии'; b.step = 0; stepChanged = true; }
+      if (!pkg) { b.error = 'Выберите услугу'; b.step = 0; stepChanged = true; }
       else if (!b.slot) { b.error = 'Выберите время начала'; b.step = 1; stepChanged = true; }
       else if (!b.name.trim()) b.error = 'Укажите имя';
       else if (digits(b.phone).length < 11) b.error = 'Введите номер телефона полностью';
@@ -1199,6 +1222,12 @@
       case 'share-vk': shareVk(); break;
       case 'install-app': installApp(); break;
       case 'install-dismiss': dismissInstallBanner(); break;
+      case 'booking-svc-cat':
+        b.svcCat = target.getAttribute('data-cat');
+        b.error = null;
+        renderScreenOnly();
+        refocus('[data-action="booking-svc-cat"][data-cat="' + b.svcCat + '"]');
+        break;
       case 'booking-pick-package':
         b.pkgId = parseInt(target.getAttribute('data-id'), 10);
         b.error = null;
@@ -1244,7 +1273,7 @@
         break;
       case 'booking-next': handleBookingNext(); break;
       case 'booking-again':
-        state.booking = { step: 0, name: '', phone: '', dateIso: '', dateDisplay: '', people: 2, quads: 1, pkgId: null, slot: null, comment: '', error: null, submitted: false };
+        state.booking = { step: 0, name: '', phone: '', dateIso: '', dateDisplay: '', people: 2, quads: 1, pkgId: null, svcCat: 'tourism', slot: null, comment: '', error: null, submitted: false };
         render();
         window.scrollTo(0, 0);
         refocus('[data-action="booking-pick-package"]');
