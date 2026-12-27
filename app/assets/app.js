@@ -270,6 +270,10 @@
   var modalOpen = false;
   var lastFocusedBeforeModal = null;
   var themeChosenByUser = false;
+  var deferredInstallPrompt = null;
+  var installBannerDismissed = false;
+  var installBannerTimer = null;
+  var installHelpOpen = false;
 
   function $(id) { return document.getElementById(id); }
 
@@ -769,8 +773,8 @@
   function renderModal() {
     var root = $('modalRoot');
     if (!root) return;
-    var open = !!(state.pending || state.picker);
-    var html = state.pending ? channelDialogHtml() : (state.picker ? datePickerHtml(state.picker) : '');
+    var open = !!(state.pending || state.picker || installHelpOpen);
+    var html = state.pending ? channelDialogHtml() : (state.picker ? datePickerHtml(state.picker) : (installHelpOpen ? installHelpHtml() : ''));
     root.innerHTML = html;
     document.body.classList.toggle('modal-open', open);
     if (open && !modalOpen) {
@@ -789,6 +793,11 @@
       }
     }
     modalOpen = open;
+    if (open) {
+      hideInstallBanner();
+    } else {
+      maybeShowInstallBanner();
+    }
   }
 
   function openDatePicker() {
@@ -1161,7 +1170,10 @@
         applyTheme(true);
         break;
       case 'dialog-dismiss':
-        if (state.picker) {
+        if (installHelpOpen) {
+          installHelpOpen = false;
+          renderModal();
+        } else if (state.picker) {
           closePicker();
         } else if (state.pending) {
           state.pending = null;
@@ -1185,6 +1197,8 @@
       case 'channel-telegram': handleChannel('telegram'); break;
       case 'channel-email': handleChannel('email'); break;
       case 'share-vk': shareVk(); break;
+      case 'install-app': installApp(); break;
+      case 'install-dismiss': dismissInstallBanner(); break;
       case 'booking-pick-package':
         b.pkgId = parseInt(target.getAttribute('data-id'), 10);
         b.error = null;
@@ -1265,7 +1279,10 @@
 
   function onKeydown(e) {
     if (e.key === 'Escape') {
-      if (state.picker) {
+      if (installHelpOpen) {
+        installHelpOpen = false;
+        renderModal();
+      } else if (state.picker) {
         closePicker();
         if (state.screen === 'booking') refocus('[data-action="booking-open-date"]');
       } else if (state.pending) {
@@ -1277,7 +1294,7 @@
       }
       return;
     }
-    if (e.key === 'Tab' && (state.pending || state.picker)) {
+    if (e.key === 'Tab' && (state.pending || state.picker || installHelpOpen)) {
       var root = $('modalRoot');
       if (!root) return;
       var nodes = root.querySelectorAll('button:not(:disabled), [href], input, textarea, select, [tabindex]:not([tabindex="-1"])');
@@ -1355,6 +1372,129 @@
     openExternal('https://vk.com/share.php?url=' + encodeURIComponent(SHARE_LINK));
   }
 
+  var INSTALL_DISMISS_KEY = 'kvadro_install_dismissed';
+  var INSTALL_DISMISS_DAYS = 7;
+
+  function isStandaloneMode() {
+    try {
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+    } catch (e) { /* matchMedia недоступен */ }
+    return window.navigator.standalone === true;
+  }
+
+  function isIosDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    try { return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; } catch (e) { return false; }
+  }
+
+  function isInAppBrowser() {
+    var ua = navigator.userAgent || '';
+    return /VKAndroidApp|VKiOS|VKApp|Telegram|Instagram|FBAN|FBAV|OKApp/i.test(ua);
+  }
+
+  function installDismissedRecently() {
+    try {
+      var t = parseInt(localStorage.getItem(INSTALL_DISMISS_KEY) || '0', 10);
+      return !!t && (Date.now() - t) < INSTALL_DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+
+  function installAvailable() {
+    if (isStandaloneMode() || isVkMiniApp() || IS_FILE) return false;
+    try { if (localStorage.getItem('kvadro_installed') === '1') return false; } catch (e) { /* хранилище недоступно */ }
+    return !!deferredInstallPrompt || (isIosDevice() && !isInAppBrowser());
+  }
+
+  function updateInstallUi() {
+    var btn = $('drawerInstall');
+    if (btn) btn.hidden = !installAvailable();
+    if (!installAvailable()) hideInstallBanner();
+  }
+
+  function hideInstallBanner() {
+    if (installBannerTimer) { clearTimeout(installBannerTimer); installBannerTimer = null; }
+    var el = $('installBanner');
+    if (el) el.hidden = true;
+  }
+
+  function maybeShowInstallBanner() {
+    if (state.pending || state.picker || installHelpOpen || state.screen !== 'home') { hideInstallBanner(); return; }
+    if (!installAvailable() || installBannerDismissed || installDismissedRecently()) return;
+    if (installBannerTimer) return;
+    installBannerTimer = setTimeout(function () {
+      installBannerTimer = null;
+      if (state.screen !== 'home' || state.pending || state.picker || installHelpOpen) return;
+      if (!installAvailable() || installBannerDismissed) return;
+      var el = $('installBanner');
+      if (el) el.hidden = false;
+    }, 700);
+  }
+
+  function dismissInstallBanner() {
+    installBannerDismissed = true;
+    try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* хранилище недоступно */ }
+    hideInstallBanner();
+  }
+
+  function onBeforeInstallPrompt(e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateInstallUi();
+    maybeShowInstallBanner();
+  }
+
+  function onAppInstalled() {
+    deferredInstallPrompt = null;
+    installBannerDismissed = true;
+    try { localStorage.setItem('kvadro_installed', '1'); } catch (e) { /* хранилище недоступно */ }
+    hideInstallBanner();
+    updateInstallUi();
+    showToast('Приложение установлено на рабочий стол');
+  }
+
+  function installApp() {
+    if (isStandaloneMode()) return;
+    if (deferredInstallPrompt) {
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      hideInstallBanner();
+      try {
+        promptEvent.prompt();
+        Promise.resolve(promptEvent.userChoice).then(function (choice) {
+          if (choice && choice.outcome === 'accepted') showToast('Устанавливаем приложение…');
+          updateInstallUi();
+        }).catch(function () { updateInstallUi(); });
+      } catch (e) { updateInstallUi(); }
+      return;
+    }
+    if (isIosDevice()) {
+      installHelpOpen = true;
+      installBannerDismissed = true;
+      try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* хранилище недоступно */ }
+      hideInstallBanner();
+      renderModal();
+      return;
+    }
+    showToast('Установка недоступна в этом браузере');
+  }
+
+  function installHelpHtml() {
+    return '<div class="modal-layer">' +
+      '<div class="modal-scrim" data-action="dialog-dismiss"></div>' +
+      '<div class="modal modal--install" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle" tabindex="-1" data-autofocus>' +
+        '<h2 class="modal-title" id="installHelpTitle">Установить на экран «Домой»</h2>' +
+        '<p class="modal-text">Добавьте «КвадроПлюс» на экран «Домой» — приложение откроется как отдельное, а значок появится на рабочем столе.</p>' +
+        '<ol class="install-steps">' +
+          '<li>Нажмите значок <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>' +
+          '<li>В меню выберите <strong>«На экран „Домой“»</strong>.</li>' +
+          '<li>Нажмите <strong>«Добавить»</strong> — значок «КвадроПлюс» появится на рабочем столе.</li>' +
+        '</ol>' +
+        '<div class="modal-actions"><button type="button" class="btn btn--filled btn--sm" data-action="dialog-dismiss">Понятно</button></div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function init() {
     var stored = null;
     try { stored = localStorage.getItem('kvadro_theme'); } catch (e) { stored = null; }
@@ -1369,6 +1509,8 @@
     document.addEventListener('error', onImageError, true);
     window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onAppInstalled);
     try {
       var mq = window.matchMedia('(min-width: 900px)');
       var onMq = function () { setDrawer(false, true); };
@@ -1379,6 +1521,8 @@
     showScreen(state.screen, { focus: false, scroll: false });
     appStarted = true;
     initVk();
+    updateInstallUi();
+    maybeShowInstallBanner();
 
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener('load', function () {

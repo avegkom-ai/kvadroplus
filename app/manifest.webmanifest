@@ -4,6 +4,7 @@
   "description": "Экскурсии на квадроциклах в Анапе: маршруты, цены, галерея, новости, подарочные сертификаты и запись онлайн.",
   "lang": "ru",
   "dir": "ltr",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

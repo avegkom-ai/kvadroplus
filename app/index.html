@@ -28,6 +28,13 @@
         <span class="theme-label" id="themeLabel">Тёмная тема</span>
         <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
       </button>
+      <button type="button" class="drawer-install" id="drawerInstall" data-action="install-app" hidden>
+        <span class="drawer-install-emoji" aria-hidden="true">📲</span>
+        <span class="drawer-install-body">
+          <span class="drawer-install-title">Установить приложение</span>
+          <span class="drawer-install-sub">Ярлык на рабочем столе</span>
+        </span>
+      </button>
       <nav class="nav" id="nav" aria-label="Разделы приложения"></nav>
     </aside>
     <div class="main" id="main">
@@ -39,6 +46,20 @@
     </div>
   </div>
   <div class="modal-root" id="modalRoot"></div>
+  <div class="install-banner" id="installBanner" role="region" aria-label="Установка приложения" hidden>
+    <button type="button" class="install-banner-close" data-action="install-dismiss" aria-label="Закрыть предложение установки">×</button>
+    <div class="install-banner-head">
+      <img class="install-banner-icon" src="assets/icon-192.png" alt="" width="44" height="44">
+      <div class="install-banner-body">
+        <div class="install-banner-title">Установить «КвадроПлюс» на рабочий стол?</div>
+        <div class="install-banner-text">Ярлык на экране — быстрый запуск без браузера.</div>
+      </div>
+    </div>
+    <div class="install-banner-actions">
+      <button type="button" class="btn btn--text btn--sm" data-action="install-dismiss">Позже</button>
+      <button type="button" class="btn btn--filled btn--sm" data-action="install-app">Установить</button>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript>
     <div style="padding:24px;text-align:center">Для работы веб-приложения КвадроПлюс включите JavaScript в браузере.</div>
