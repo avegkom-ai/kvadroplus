@@ -2,6 +2,14 @@
 
 Исходники блога, данные и веб-приложение КвадроПлюс: статьи о квадроциклах в Анапе, галерея, цены и запись на экскурсии.
 
+## Ссылки на приложение
+
+- **Веб-приложение (PWA):** https://kvadroplus.gitverse.site/app/index.html — открывается в браузере, на рабочий стол ставится без APK (Chrome: кнопка «Установить»).
+- **Короткая ссылка** (QR-коды, посты, визитки): https://kvadroplus.gitverse.site/app.html
+- **VK Mini App:** https://vk.com/app54993534
+- **Сообщество ВКонтакте:** https://vk.com/kvadroplusclub
+- **Блог:** https://kvadroplus.gitverse.site/
+
 ## Публикация сайта (GitVerse Pages)
 
 - Адрес блога: https://kvadroplus.gitverse.site/
