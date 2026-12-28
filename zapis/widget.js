@@ -56,7 +56,19 @@
     base = window.location.origin + '/';
   }
 
+  // Адрес API можно передать через data-api (или ?api=... на странице-владельце);
+  // без него приложение использует адрес, заданный при сборке.
+  var api = String(attr('data-api', '')).trim();
+  if (!api) {
+    try {
+      api = String(new URLSearchParams(window.location.search).get('api') || '').trim();
+    } catch (e) {
+      api = '';
+    }
+  }
+
   var widgetUrl = base + 'index.html?widget=1&company=' + encodeURIComponent(company);
+  if (api) widgetUrl += '&api=' + encodeURIComponent(api);
   var mode = String(attr('data-mode', 'inline')).toLowerCase();
   var initialHeight = parseInt(attr('data-height', '720'), 10);
   if (!isFinite(initialHeight) || initialHeight < 200) initialHeight = 720;
