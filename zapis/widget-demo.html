@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Демо JS-виджета «Запись онлайн»</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px 16px 96px;
+        background: #ffffff;
+        color: #161a26;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: #4c556b;
+        font-size: 14px;
+      }
+      code {
+        background: #eef2fb;
+        border-radius: 6px;
+        padding: 1px 5px;
+        font-size: 12.5px;
+      }
+      .note {
+        color: #6b7488;
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Демо JS-виджета «Запись онлайн»</h1>
+      <p>
+        Страница показывает оба режима встраивания: встроенный блок на странице и плавающую
+        кнопку в углу. Код — прямо на этой странице (внизу исходника).
+      </p>
+
+      <h2>1. Встроенный блок (data-mode не указан → inline)</h2>
+      <p class="note">
+        Код: <code>&lt;script src="widget.js" data-company="kvadroplus"&gt;&lt;/script&gt;</code>
+      </p>
+      <script src="widget.js" data-company="kvadroplus"></script>
+
+      <h2>2. Плавающая кнопка (data-mode="button")</h2>
+      <p class="note">
+        Код:
+        <code>&lt;script src="widget.js" data-company="salon-lotos" data-mode="button"&gt;&lt;/script&gt;</code> —
+        кнопка в правом нижнем углу открывает запись в модальном окне.
+      </p>
+
+      <h2>Как подключить свой блок</h2>
+      <p>
+        Скопируйте строку из «Кабинета → Виджет» для своей компании или используйте
+        атрибуты: <code>data-company</code> (slug), <code>data-mode</code> (inline | button),
+        <code>data-height</code>, <code>data-radius</code>, <code>data-label</code>,
+        <code>data-position</code> (right | left), <code>data-color</code>, <code>data-target</code>
+        (id элемента на странице).
+      </p>
+    </main>
+
+    <script src="widget.js" data-company="salon-lotos" data-mode="button"></script>
+  </body>
+</html>

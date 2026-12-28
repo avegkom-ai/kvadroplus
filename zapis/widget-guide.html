@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Как установить виджет записи на сайт — простая инструкция</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px 80px;
+        background: #f2f5fb;
+        color: #161a26;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.55;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      article {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 28px 24px;
+        box-shadow: 0 12px 32px rgba(28, 43, 92, 0.1);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 19px;
+      }
+      h3 {
+        margin: 18px 0 6px;
+        font-size: 15.5px;
+      }
+      p,
+      li {
+        font-size: 14.5px;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      .lead {
+        color: #4c556b;
+        font-size: 15px;
+      }
+      .code {
+        margin: 10px 0;
+        padding: 12px 14px;
+        overflow-x: auto;
+        border-radius: 12px;
+        background: #10141f;
+        color: #c9d6ff;
+        font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        font-size: 12.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      code {
+        background: #eef2fb;
+        border-radius: 6px;
+        padding: 1px 5px;
+        font-size: 12.5px;
+      }
+      .tip {
+        margin: 12px 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #eef4ff;
+        border-left: 4px solid #3d6bff;
+        font-size: 13.5px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 8px 6px;
+        border-bottom: 1px solid #e6ebf4;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 700;
+      }
+      .muted {
+        color: #6b7488;
+        font-size: 12.5px;
+      }
+      @media (max-width: 480px) {
+        article {
+          padding: 20px 16px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>Как установить виджет записи на сайт</h1>
+        <p class="lead">
+          Простая инструкция: вставляем на сайт одну строчку — и на сайте появляется форма
+          онлайн-записи. Клиент сам выбирает услугу, мастера и время, а запись приходит
+          вам в кабинет. Это бесплатно.
+        </p>
+
+        <h2>Что понадобится</h2>
+        <ul>
+          <li>Адрес вашего приложения «Запись онлайн» (например, <code>https://kvadroplus.gitverse.site/zapis</code> или адрес вашего сервера).</li>
+          <li>Возможность вставить код на страницу сайта (обычно это делает администратор сайта или вы сами в конструкторе).</li>
+          <li>5 минут времени.</li>
+        </ul>
+
+        <h2>Шаг 1. Скопируйте код</h2>
+        <ol>
+          <li>Войдите в приложение как администратор компании.</li>
+          <li>Откройте <b>«Кабинет» → вкладка «Виджет»</b>.</li>
+          <li>Выберите вариант:
+            <ul>
+              <li><b>Встроенный блок на странице</b> — форма записи будет прямо на сайте, в том месте, куда вы поставите код.</li>
+              <li><b>Плавающая кнопка</b> — в углу сайта появится кнопка «Записаться онлайн», по нажатию откроется окно с записью.</li>
+            </ul>
+          </li>
+          <li>Нажмите «Скопировать код блока» или «Скопировать код кнопки».</li>
+        </ol>
+
+        <p>Пример кода (в вашей копии будут ваш адрес и название компании — их менять не надо):</p>
+        <div class="code">&lt;script src="https://kvadroplus.gitverse.site/zapis/widget.js" data-company="kvadroplus"&gt;&lt;/script&gt;</div>
+        <p class="muted">Для плавающей кнопки к этому коду добавляется параметр <code>data-mode="button"</code>.</p>
+
+        <h2>Шаг 2. Вставьте код на сайт</h2>
+
+        <h3>Если сайт на конструкторе (Craftum, Tilda, Wix и похожие)</h3>
+        <ol>
+          <li>Откройте нужную страницу в редакторе конструктора.</li>
+          <li>Добавьте блок для HTML-кода. Обычно он называется «HTML-код» или «Пользовательский HTML» (в Craftum — «Пользовательский HTML», в Tilda — блок «HTML-код»).</li>
+          <li>Вставьте в этот блок скопированный код.</li>
+          <li>Поставьте блок в нужное место страницы: для формы — туда, где она должна быть; для плавающей кнопки — в самый низ страницы (блок, который показывается на всех страницах).</li>
+          <li>Нажмите «Сохранить» и «Опубликовать».</li>
+        </ol>
+
+        <h3>Если сайт на WordPress</h3>
+        <ol>
+          <li>Откройте страницу в редакторе WordPress.</li>
+          <li>Нажмите «+» и выберите блок «HTML» (Custom HTML).</li>
+          <li>Вставьте код и нажмите «Обновить».</li>
+        </ol>
+
+        <h3>Если у вас обычный HTML-сайт</h3>
+        <ol>
+          <li>Откройте файл страницы (например, <code>index.html</code>) в «Блокноте» или другом редакторе.</li>
+          <li>Для формы — вставьте код в том месте, где должна быть форма. Для плавающей кнопки — перед закрывающим тегом <code>&lt;/body&gt;</code>.</li>
+          <li>Сохраните файл и загрузите его на хостинг.</li>
+        </ol>
+
+        <h2>Шаг 3. Проверьте</h2>
+        <ol>
+          <li>Откройте страницу сайта в браузере и обновите её (клавиши Ctrl + F5).</li>
+          <li>На странице должна появиться форма записи или плавающая кнопка в углу.</li>
+          <li>Сделайте тестовую запись — она появится в <b>«Кабинете» → «Записи»</b>. Её можно отменить.</li>
+        </ol>
+
+        <h2>Если что-то не работает</h2>
+        <ul>
+          <li><b>Надписи или кнопки нет на странице.</b> Проверьте, что код вставлен целиком — вместе с <code>&lt;script ...&gt;</code> и <code>&lt;/script&gt;</code>. Затем обновите страницу.</li>
+          <li><b>Пишет «Не удалось загрузить данные».</b> Сайт не может достучаться до приложения. Проверьте, что адрес из начала кода (после <code>src=</code>) открывается в браузере и по нему отдаётся файл <code>widget.js</code>.</li>
+          <li><b>Сайт работает по HTTPS, а приложение по HTTP.</b> Браузер заблокирует такую вставку — адрес приложения тоже должен быть с HTTPS.</li>
+          <li><b>В форме не видно услуг.</b> Возможно, для компании включён доступ по IP («Кабинет» → «Компания» → список IP). Чтобы виджет работал для всех посетителей, список IP должен быть пустым.</li>
+          <li><b>Хочется проверить без сайта.</b> Откройте демо-страницу <a href="widget-demo.html">widget-demo.html</a> — там показаны оба варианта.</li>
+        </ul>
+
+        <h2>Что можно поменять (необязательно)</h2>
+        <p>Эти слова добавляются в код скрипта рядом с <code>data-company</code>. Если не уверены — не трогайте, всё работает и так.</p>
+        <table>
+          <tr>
+            <th>Параметр</th>
+            <th>Что делает</th>
+          </tr>
+          <tr>
+            <td><code>data-mode="button"</code></td>
+            <td>Вместо блока на странице — плавающая кнопка в углу, которая открывает запись в окне.</td>
+          </tr>
+          <tr>
+            <td><code>data-label="Записаться"</code></td>
+            <td>Текст на плавающей кнопке (по умолчанию «Записаться онлайн»).</td>
+          </tr>
+          <tr>
+            <td><code>data-color="#16a34a"</code></td>
+            <td>Цвет плавающей кнопки (по умолчанию синий <code>#3d6bff</code>).</td>
+          </tr>
+          <tr>
+            <td><code>data-position="left"</code></td>
+            <td>Поставить кнопку в левый нижний угол (по умолчанию — справа).</td>
+          </tr>
+          <tr>
+            <td><code>data-height="900"</code></td>
+            <td>Начальная высота формы в пикселях (по умолчанию 720). Дальше высота сама подстраивается под содержимое.</td>
+          </tr>
+          <tr>
+            <td><code>data-radius="20"</code></td>
+            <td>Скругление углов формы (по умолчанию 16).</td>
+          </tr>
+          <tr>
+            <td><code>data-target="id-блока"</code></td>
+            <td>Вставить форму в конкретный элемент страницы с таким id (если нужно своё место на странице).</td>
+          </tr>
+        </table>
+
+        <div class="tip">
+          Скопированный в кабинете код уже содержит адрес вашего приложения и название компании —
+          вставляйте его как есть.
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

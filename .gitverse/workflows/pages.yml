@@ -7,6 +7,7 @@ on:
     paths:
       - 'blog/**'
       - 'app/**'
+      - 'zapis/**'
       - '.gitverse/workflows/pages.yml'
   workflow_dispatch:
 
@@ -75,6 +76,21 @@ jobs:
               '</body>\n</html>\n',
               encoding="utf-8",
           )
+
+          zapis_src = root / "zapis"
+          if (zapis_src / "index.html").is_file():
+              shutil.copytree(zapis_src, site_dir / "zapis")
+              (site_dir / "zapis.html").write_text(
+                  '<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
+                  '<meta http-equiv="refresh" content="0; url=zapis/index.html">\n'
+                  '<title>Запись онлайн</title>\n</head>\n<body>\n'
+                  '<p><a href="zapis/index.html">Открыть запись онлайн</a></p>\n'
+                  '<script>location.replace("zapis/index.html" + location.search + location.hash);</script>\n'
+                  '</body>\n</html>\n',
+                  encoding="utf-8",
+              )
+          else:
+              raise SystemExit("zapis/index.html не найден: страница записи не собрана")
 
           if not (site_dir / "index.html").is_file():
               raise SystemExit("index.html не найден: ожидается blog/p/index.html")
